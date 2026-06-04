@@ -1,6 +1,7 @@
 import { Loader2, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import { persistMusicUCookie } from "@/utils/cookie-persist";
 import { apiCheckLoginQR, apiCreateLoginQR, apiGetLoginQRKey } from "./service";
 
 const Login = () => {
@@ -53,7 +54,10 @@ const Login = () => {
 			} else if (res.code === 803) {
 				console.log("Login success! Response:", res);
 				// 803 状态下 cookie 会自动通过 Set-Cookie 设置
-				localStorage.setItem("netease_logged_in", "true");
+				// 持久化 MUSIC_U cookie，Electron 重启后恢复登录状态
+				setTimeout(() => {
+					persistMusicUCookie();
+				}, 300);
 				// 等待一下让 cookie 设置完成
 				setTimeout(() => {
 					navigate("/");

@@ -3,6 +3,7 @@ import { Navigate, Outlet } from "react-router";
 import { apiGetLoginStatus } from "@/pages/login/service";
 import { apiGetLikeList } from "@/services/netease-api";
 import { userActions } from "@/stores/use-user";
+import { clearPersistedMusicUCookie } from "@/utils/cookie-persist";
 import Loading from "./loading";
 
 export const AuthGuard = () => {
@@ -13,12 +14,6 @@ export const AuthGuard = () => {
 	}, []);
 
 	const checkAuth = async () => {
-		const loggedIn = localStorage.getItem("netease_logged_in");
-		if (!loggedIn) {
-			setIsAuthenticated(false);
-			return;
-		}
-
 		try {
 			const statusRes = await apiGetLoginStatus();
 
@@ -40,7 +35,7 @@ export const AuthGuard = () => {
 			setIsAuthenticated(true);
 		} catch (error) {
 			console.error("Auth check failed:", error);
-			localStorage.removeItem("netease_logged_in");
+			clearPersistedMusicUCookie();
 			setIsAuthenticated(false);
 		}
 	};
