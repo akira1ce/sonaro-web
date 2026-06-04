@@ -1,5 +1,6 @@
-import { AudioLines, Heart, Home, Moon, Sparkles, Sun } from "lucide-react";
+import { Heart, Home, Moon, Sparkles, Sun } from "lucide-react";
 import { NavLink } from "react-router";
+import logo from "@/assets/icon-192.png";
 import { themeActions, useTheme } from "@/stores/use-theme";
 import { useUser } from "@/stores/use-user";
 import { cn } from "@/utils/cn";
@@ -19,9 +20,7 @@ export const Sidebar = () => {
 	return (
 		<aside className="border-border/60 hidden w-64 flex-col border-r md:flex">
 			<div className="flex items-center gap-2.5 p-6">
-				<div className="bg-foreground text-background flex size-9 items-center justify-center rounded-xl">
-					<AudioLines className="size-5" strokeWidth={2.5} />
-				</div>
+				<img className="size-9" src={logo} />
 				<h1 className="text-xl font-bold tracking-tight">Sonaro</h1>
 			</div>
 
