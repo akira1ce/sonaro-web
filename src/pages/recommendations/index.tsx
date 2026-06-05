@@ -94,7 +94,7 @@ const Recommendations = () => {
 
 			<section>
 				<h2 className="mb-4 text-2xl font-bold">Daily Recommended Songs</h2>
-				<div className="space-y-1">
+				<div className="space-y-1 pb-24">
 					{songs.map((song, index) => (
 						<SongCard key={song.id} index={index} song={song} onPlay={handlePlaySong} />
 					))}
