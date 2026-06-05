@@ -7,7 +7,7 @@ export async function apiGetPlaylistTrackAll(
 	limit?: number,
 	offset = 0
 ): Promise<PlaylistTrackAllResponse> {
-	let url = `/playlist/track/all?id=${id}&offset=${offset}&timestamp=${Date.now()}`;
+	let url = `/playlist/track/all?id=${id}&offset=${offset}`;
 	if (limit !== undefined) url += `&limit=${limit}`;
 	return get(url);
 }

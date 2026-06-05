@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from "axios";
 import { getToken } from "./auth";
+import { cacheDeleteBoth, cacheMap, cacheWriteThrough, type CacheItem } from "./http-cache";
 
 const BASE_URL = import.meta.env.VITE_BASE_API_URL || "/api";
 
@@ -31,12 +32,6 @@ interface CustomInternalAxiosRequestConfig extends InternalAxiosRequestConfig, R
 	__requestId?: number;
 }
 
-/** 缓存数据结构 */
-interface CacheItem {
-	data: any;
-	expire: number;
-}
-
 /** 存储取消函数和请求 ID */
 interface PendingItem {
 	cancel: (reason?: string) => void;
@@ -45,8 +40,6 @@ interface PendingItem {
 
 /** 存储取消函数和请求 ID */
 const pendingMap = new Map<string, PendingItem>();
-/** 存储缓存数据 */
-const cacheMap = new Map<string, CacheItem>();
 
 /** 防抖相关数据结构 */
 interface DebounceItem {
@@ -123,6 +116,8 @@ service.interceptors.request.use(
 
 					return customConfig;
 				}
+				// 移除过期缓存（内存 + IndexedDB）
+				cacheDeleteBoth(requestKey);
 			}
 		}
 
@@ -185,9 +180,9 @@ service.interceptors.response.use(
 			pendingMap.delete(requestKey);
 		}
 
-		/** === C. 写入缓存 (仅 GET) === */
+		/** === C. 写入缓存 (仅 GET，内存 + IndexedDB 写穿) === */
 		if (config.cache && config.method === "get") {
-			cacheMap.set(requestKey, {
+			cacheWriteThrough(requestKey, {
 				data: response.data,
 				expire: Date.now() + (config.cacheTime || 60000), // 默认 60秒
 			});
