@@ -2,6 +2,7 @@ import { useMemoizedFn } from "ahooks";
 import { ArrowLeft, Play } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
+import CachedImage from "@/components/cached-image";
 import SongCard from "@/components/song-card";
 import { IconButton } from "@/components/ui/icon-button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -99,7 +100,7 @@ const PlaylistDetail = () => {
 
 			<div className="mb-8 flex items-end gap-6">
 				{meta.cover && (
-					<img
+					<CachedImage
 						src={meta.cover}
 						alt={meta.name ?? "Playlist"}
 						className="h-48 w-48 rounded-lg object-cover shadow-lg"

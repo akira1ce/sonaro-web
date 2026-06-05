@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import CachedImage from "@/components/cached-image";
 import SongCard from "@/components/song-card";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -82,7 +83,7 @@ const Recommendations = () => {
 					{playlists.map((playlist) => (
 						<Card key={playlist.id} hover className="relative p-0" onClick={() => navigate(`/playlist/${playlist.id}`)}>
 							<div className="relative">
-								<img src={playlist.cover} alt={playlist.name} className="w-full rounded-t-lg object-cover" />
+								<CachedImage src={playlist.cover} alt={playlist.name} className="w-full rounded-t-lg object-cover" />
 								<div className="absolute top-2 right-2 rounded bg-black/60 px-2 py-1 text-xs text-white">
 									{formatPlayCount(playlist.playCount)}
 								</div>

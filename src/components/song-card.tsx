@@ -1,5 +1,6 @@
 import { Play } from "lucide-react";
 import { SongItem } from "@/types/music";
+import CachedImage from "./cached-image";
 import { IconButton } from "./ui/icon-button";
 
 export interface SongCardProps {
@@ -30,7 +31,7 @@ const SongCard = ({ index, song, onPlay, style }: SongCardProps) => {
 				</IconButton>
 			</div>
 
-			<img src={song.albumCover} alt={song.album} className="h-12 w-12 rounded object-cover" loading="lazy" />
+			<CachedImage src={song.albumCover} alt={song.album} className="h-12 w-12 rounded object-cover" loading="lazy" />
 
 			<div className="min-w-0 flex-1">
 				<p className="truncate text-sm font-medium">{song.name}</p>
