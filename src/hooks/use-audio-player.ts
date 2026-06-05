@@ -1,4 +1,4 @@
-import { useWhyDidYouUpdate } from "ahooks";
+import { useMemoizedFn } from "ahooks";
 import { useEffect, useRef } from "react";
 import { playerActions, usePlayer } from "@/stores/use-player";
 import { AudioPlayerService } from "@/utils/audio-player-service";
@@ -12,7 +12,11 @@ export const getAudioPlayer = () => {
 	return audioPlayerInstance;
 };
 
-export const useAudioPlayer = () => {
+/**
+ * 副作用组件 —— 在 MainLayout 中仅渲染一次，避免多个 useAudioPlayer 调用
+ * 导致 loadSong / 事件监听重复执行。
+ */
+export const AudioPlayerCore = () => {
 	const playMode = usePlayer.use.playMode();
 	const queue = usePlayer.use.queue();
 	const currentIndex = usePlayer.use.currentIndex();
@@ -20,9 +24,10 @@ export const useAudioPlayer = () => {
 	const isPlaying = usePlayer.use.isPlaying();
 
 	const audioPlayerRef = useRef<AudioPlayerService>(getAudioPlayer());
+	const isPlayingRef = useRef(isPlaying);
+	isPlayingRef.current = isPlaying;
 
-	useWhyDidYouUpdate("useAudioPlayer", { playMode, queue, currentIndex, currentSong, isPlaying });
-
+	// 1. 音频事件监听（ended / timeupdate / durationchange / error）
 	useEffect(() => {
 		const audioPlayer = audioPlayerRef.current;
 		const audio = audioPlayer.getAudio();
@@ -64,18 +69,21 @@ export const useAudioPlayer = () => {
 		};
 	}, [playMode, queue, currentIndex]);
 
+	// 2. 切换歌曲时加载音频
 	useEffect(() => {
 		const audioPlayer = audioPlayerRef.current;
 
 		if (currentSong) {
 			audioPlayer.loadSong(currentSong).then(() => {
-				if (isPlaying) {
+				// 使用 ref 避免 stale closure：load 完成时根据最新 isPlaying 决定是否播放
+				if (isPlayingRef.current) {
 					audioPlayer.play();
 				}
 			});
 		}
-	}, [currentSong, isPlaying]);
+	}, [currentSong?.id]);
 
+	// 3. 播放/暂停切换
 	useEffect(() => {
 		const audioPlayer = audioPlayerRef.current;
 
@@ -86,10 +94,20 @@ export const useAudioPlayer = () => {
 		}
 	}, [isPlaying]);
 
-	return {
-		play: () => playerActions.setIsPlaying(true),
-		pause: () => playerActions.setIsPlaying(false),
-		seek: (time: number) => audioPlayerRef.current.seek(time),
-		setVolume: (volume: number) => playerActions.setVolume(volume),
-	};
+	return null;
+};
+
+/**
+ * 轻量 hook —— 仅供组件获取播放控制方法。
+ * 副作用由 AudioPlayerCore 统一管理。
+ */
+export const useAudioPlayer = () => {
+	const audioPlayerRef = useRef<AudioPlayerService>(getAudioPlayer());
+
+	const play = useMemoizedFn(() => playerActions.setIsPlaying(true));
+	const pause = useMemoizedFn(() => playerActions.setIsPlaying(false));
+	const seek = useMemoizedFn((time: number) => audioPlayerRef.current.seek(time));
+	const setVolume = useMemoizedFn((volume: number) => playerActions.setVolume(volume));
+
+	return { play, pause, seek, setVolume };
 };

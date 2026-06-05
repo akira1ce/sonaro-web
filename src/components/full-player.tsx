@@ -1,7 +1,6 @@
 import "@applemusic-like-lyrics/core/style.css";
 import { type LyricLine, parseLrc } from "@applemusic-like-lyrics/lyric";
 import { LyricPlayer } from "@applemusic-like-lyrics/react";
-import { useWhyDidYouUpdate } from "ahooks";
 import { ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -19,12 +18,8 @@ export const FullPlayer = () => {
 	const currentTime = usePlayer.use.currentTime();
 	const { seek } = useAudioPlayer();
 
-	console.log("akira.full-player");
-
 	const [lyricLines, setLyricLines] = useState<LyricLine[]>([]);
 	const [showLyric, setShowLyric] = useState(isOpen);
-
-	useWhyDidYouUpdate("FullPlayer", { isOpen, currentSong, isPlaying, currentTime, showLyric, lyricLines, seek });
 
 	useEffect(() => {
 		if (!isOpen || !currentSong) return;
