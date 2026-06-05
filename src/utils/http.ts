@@ -1,6 +1,6 @@
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from "axios";
 import { getToken } from "./auth";
-import { cacheDeleteBoth, cacheMap, cacheWriteThrough, type CacheItem } from "./http-cache";
+import { cacheDeleteBoth, cacheMap, cacheWriteThrough } from "./http-cache";
 
 const BASE_URL = import.meta.env.VITE_BASE_API_URL || "/api";
 
