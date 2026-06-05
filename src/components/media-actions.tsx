@@ -37,7 +37,7 @@ export const MediaActions = memo((props: MediaActionsProps) => {
 	const currentSong = usePlayer.use.currentSong();
 
 	const likedSongIds = useUser.use.likedSongIds();
-	const profile = useUser((s) => s.profile);
+	const profile = useUser.use.profile();
 
 	console.log("akira.media-actions");
 

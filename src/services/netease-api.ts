@@ -5,14 +5,8 @@ import type {
 	LyricResponse,
 	SongDetailResponse,
 	SongUrlResponse,
-	UserPlaylistResponse,
 } from "@/types/music";
 import { get } from "@/utils/http";
-
-/** 获取用户歌单 */
-export async function apiGetUserPlaylists(uid: number, limit = 30, offset = 0) {
-	return get<UserPlaylistResponse>(`/user/playlist?uid=${uid}&limit=${limit}&offset=${offset}`);
-}
 
 /** 获取用户喜欢的歌曲列表 */
 export async function apiGetLikeList(uid: number) {

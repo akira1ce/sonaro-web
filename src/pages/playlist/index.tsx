@@ -28,7 +28,7 @@ const toSongItem = (song: Song): SongItem => ({
 	duration: song.dt,
 });
 
-const PlaylistDetail = () => {
+const Playlist = () => {
 	const { id } = useParams<{ id: string }>();
 	const navigate = useNavigate();
 	const { state } = useLocation();
@@ -133,4 +133,4 @@ const PlaylistDetail = () => {
 	);
 };
 
-export default PlaylistDetail;
+export default Playlist;

@@ -1,10 +1,3 @@
-/**
- * 「controller」
- * 直接对接 UI 层，完成额外的数据处理逻辑，可能包括
- * 1. 数据校验
- * 2. 数据二次处理, 整理返回给 View 层的基本格式
- * 3. 组件级别的 hooks
- */
 import type { SongItem } from "@/types/music";
 import { apiGetRecommendResource, apiGetRecommendSongs } from "./service";
 import type { RecommendPlaylistItem } from "./type";

@@ -1,4 +1,4 @@
-import { Heart, Home, Moon, Sparkles, Sun } from "lucide-react";
+import { Home, ListMusic, Moon, Sparkles, Sun } from "lucide-react";
 import { NavLink } from "react-router";
 import logo from "@/assets/icon-192.png";
 import { themeActions, useTheme } from "@/stores/use-theme";
@@ -9,12 +9,12 @@ import { IconButton } from "./ui/icon-button";
 
 export const Sidebar = () => {
 	const mode = useTheme.use.mode();
-	const profile = useUser((s) => s.profile);
+	const profile = useUser.use.profile();
 
 	const navItems = [
 		{ path: "/discover", icon: Home, label: "Discover" },
-		{ path: "/liked-songs", icon: Heart, label: "Liked Songs" },
 		{ path: "/recommendations", icon: Sparkles, label: "Recommendations" },
+		{ path: "/user-playlists", icon: ListMusic, label: "Collected Playlists" },
 	];
 
 	return (

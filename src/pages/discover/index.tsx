@@ -1,5 +1,5 @@
 import { useSize } from "ahooks";
-import { Disc3, Heart, Music, Sparkles } from "lucide-react";
+import { ListMusic, Music, Sparkles } from "lucide-react";
 import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { Card } from "@/components/ui/card";
@@ -23,18 +23,11 @@ const FEATURES: FeatureCard[] = [
 		to: "/recommendations",
 	},
 	{
-		icon: Heart,
-		title: "Liked Songs",
-		subtitle: "Everything you've fallen for",
+		icon: ListMusic,
+		title: "Collected Playlists",
+		subtitle: "All your saved tracks in one place",
 		tint: "from-rose-500/30 to-orange-500/10",
-		to: "/liked-songs",
-	},
-	{
-		icon: Disc3,
-		title: "Your Library",
-		subtitle: "Playlists, albums, artists",
-		tint: "from-sky-500/30 to-cyan-500/10",
-		to: "/recommendations",
+		to: "/user-playlists",
 	},
 ];
 
@@ -139,7 +132,7 @@ const Discover = () => {
 			</div>
 
 			<div className="px-8 pb-8">
-				<div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2">
 					{FEATURES.map((feat) => {
 						const Icon = feat.icon;
 						return (
