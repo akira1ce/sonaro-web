@@ -14,5 +14,21 @@ export default defineConfig({
 	server: {
 		port: 5173,
 		open: true,
+		proxy: {
+			"/api": {
+				target: "xxx",
+				changeOrigin: true,
+				rewrite: (path) => path.replace(/^\/api/, ""),
+				configure: (proxy, _options) => {
+					proxy.on("proxyReq", (proxyReq, req, _res) => {
+						// 从 localStorage 获取 cookie 并添加到请求头
+						const cookie = req.headers.cookie;
+						if (cookie) {
+							proxyReq.setHeader("Cookie", cookie);
+						}
+					});
+				},
+			},
+		},
 	},
 });
